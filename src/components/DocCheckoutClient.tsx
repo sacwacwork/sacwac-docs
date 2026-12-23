@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import {
   CheckCircle2,
   Download,
@@ -332,8 +333,17 @@ export default function DocCheckoutClient({
         </div>
       </div>
 
-      <footer className="max-w-lg w-full mx-auto pt-8 text-center text-[11px] text-zinc-500">
-        Powered by Razorpay • {siteName}
+      <footer className="max-w-lg w-full mx-auto pt-8 text-center text-[11px] text-zinc-500 space-y-2">
+        <p>Powered by Razorpay • {siteName}</p>
+        <div className="flex items-center justify-center gap-3">
+          <Link href="/about" className="hover:text-zinc-300 transition">
+            About Us
+          </Link>
+          <span>•</span>
+          <Link href="/contact" className="hover:text-zinc-300 transition">
+            Contact Us
+          </Link>
+        </div>
       </footer>
     </div>
   );

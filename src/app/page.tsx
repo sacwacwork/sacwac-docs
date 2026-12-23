@@ -1,7 +1,9 @@
 import Link from "next/link";
-import { FileText, ArrowRight, Sparkles, Lock, Zap } from "lucide-react";
+import { FileText, ArrowRight, Sparkles, Zap } from "lucide-react";
 import { connectDB } from "@/lib/mongodb";
 import { DocModel } from "@/models/Doc";
+import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
 
 export const dynamic = "force-dynamic";
 
@@ -56,27 +58,7 @@ export default async function HomePage() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <header className="border-b border-zinc-800/80 bg-zinc-950/80 backdrop-blur sticky top-0 z-20">
-        <div className="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
-              <FileText className="w-5 h-5" />
-            </div>
-            <div>
-              <span className="font-semibold tracking-tight text-white block leading-none">
-                {siteName}
-              </span>
-              <span className="text-xs text-zinc-400">{handle}</span>
-            </div>
-          </Link>
-          <Link
-            href="/admin"
-            className="text-xs font-medium text-zinc-400 hover:text-white px-3 py-1.5 rounded-lg border border-zinc-800 hover:border-zinc-700 transition"
-          >
-            Creator Admin
-          </Link>
-        </div>
-      </header>
+      <SiteHeader siteName={siteName} handle={handle} />
 
       <main className="flex-1 max-w-4xl w-full mx-auto px-4 py-10">
         <div className="mb-10">
@@ -169,12 +151,7 @@ export default async function HomePage() {
         )}
       </main>
 
-      <footer className="border-t border-zinc-900 py-6 text-center text-xs text-zinc-500">
-        <div className="flex items-center justify-center gap-1.5">
-          <Lock className="w-3.5 h-3.5 text-emerald-500" />
-          <span>Secured by Razorpay • {siteName}</span>
-        </div>
-      </footer>
+      <SiteFooter siteName={siteName} />
     </div>
   );
 }
