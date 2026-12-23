@@ -3,7 +3,6 @@ import { Sparkles } from "lucide-react";
 
 export default function SiteHeader({
   siteName = "Sacwac Docs",
-  handle = "@sacwac",
 }: {
   siteName?: string;
   handle?: string;
@@ -17,17 +16,18 @@ export default function SiteHeader({
               <Sparkles className="w-5 h-5" />
             </div>
           </div>
-          <div>
-            <span className="font-bold tracking-tight text-white block leading-none text-base">
-              {siteName}
-            </span>
-            <span className="text-xs text-cyan-400/90 font-medium">
-              {handle}
-            </span>
-          </div>
+          <span className="font-bold tracking-tight text-white text-base">
+            {siteName}
+          </span>
         </Link>
 
         <nav className="flex items-center gap-2 sm:gap-4 text-xs font-medium">
+          <Link
+            href="/"
+            className="text-zinc-300 hover:text-white px-2.5 py-1.5 rounded-lg hover:bg-white/5 transition"
+          >
+            Resources
+          </Link>
           <Link
             href="/about"
             className="text-zinc-300 hover:text-white px-2.5 py-1.5 rounded-lg hover:bg-white/5 transition"
@@ -39,12 +39,6 @@ export default function SiteHeader({
             className="text-zinc-300 hover:text-white px-2.5 py-1.5 rounded-lg hover:bg-white/5 transition"
           >
             Contact
-          </Link>
-          <Link
-            href="/admin"
-            className="text-zinc-950 font-semibold bg-gradient-to-r from-cyan-300 to-emerald-300 hover:from-cyan-200 hover:to-emerald-200 px-3.5 py-1.5 rounded-lg shadow-md shadow-cyan-500/15 transition"
-          >
-            Admin
           </Link>
         </nav>
       </div>
